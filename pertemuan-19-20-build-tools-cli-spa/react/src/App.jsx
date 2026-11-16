@@ -32,6 +32,7 @@ function DaftarMahasiswaPage() {
       <SearchBar keyword={keyword} onSearch={setKeyword} />
       <MahasiswaList mahasiswa={mahasiswaTersaring} />
       {/* TODO: tampilkan <footer className="env-footer">Terhubung ke: {API_BASE_URL}</footer> */}
+      <footer className="env-footer">Terhubung ke: {API_BASE_URL}</footer>
     </>
   );
 }
