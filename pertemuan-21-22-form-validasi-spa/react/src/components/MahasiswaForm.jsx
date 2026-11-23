@@ -5,8 +5,8 @@ import { useState } from "react";
 
 function validate(form) {
   const errors = {};
-  // TODO: jika form.nama kosong (setelah di-trim), set errors.nama = 'Nama wajib diisi'
-  // TODO: jika form.nim TIDAK cocok pola 7 digit angka (/^\d{7}$/), set errors.nim = 'NIM harus 7 digit angka'
+  if (!form.nama.trim()) errors.nama = "Nama wajib diisi";
+  if (!/^\d{7}$/.test(form.nim)) errors.nim = "NIM harus 7 digit angka";
   return errors;
 }
 
@@ -28,12 +28,15 @@ function MahasiswaForm({ onTambah }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    // TODO: panggil validate(form), simpan hasilnya ke variabel & ke setErrors()
-    // TODO: set touched jadi { nama: true, nim: true }
-    // TODO: jika masih ada error (Object.keys(...).length > 0), hentikan dengan return
+    const validationErrors = validate(form);
+    setErrors(validationErrors);
+    setTouched({ nama: true, nim: true });
+    if (Object.keys(validationErrors).length > 0) return;
 
-    // TODO: panggil onTambah({ id: Date.now(), ...form })
-    // TODO: kosongkan kembali form, touched, dan errors
+    onTambah({ id: Date.now(), ...form });
+    setForm({ nama: "", nim: "" });
+    setTouched({});
+    setErrors({});
   }
 
   return (
