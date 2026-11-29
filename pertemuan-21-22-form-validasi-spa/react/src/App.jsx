@@ -22,9 +22,23 @@ const DATA_AWAL = [
 function DaftarMahasiswaPage() {
   const [mahasiswa, setMahasiswa] = useState(DATA_AWAL);
   const [keyword, setKeyword] = useState("");
+  const [mahasiswaEdit, setMahasiswaEdit] = useState(null);
 
   function handleTambah(mahasiswaBaru) {
     setMahasiswa((prev) => [...prev, mahasiswaBaru]);
+  }
+
+  function handleEdit(mahasiswaDiubah) {
+    setMahasiswa((prev) =>
+      prev.map((m) => (m.id === mahasiswaDiubah.id ? mahasiswaDiubah : m))
+    );
+    setMahasiswaEdit(null);
+  }
+
+  function handleHapus(id) {
+    if (!window.confirm("Yakin ingin menghapus mahasiswa ini?")) return;
+    setMahasiswa((prev) => prev.filter((m) => m.id !== id));
+    if (mahasiswaEdit?.id === id) setMahasiswaEdit(null);
   }
 
   const mahasiswaTersaring = mahasiswa.filter((m) =>
@@ -33,9 +47,18 @@ function DaftarMahasiswaPage() {
 
   return (
     <>
-      <MahasiswaForm onTambah={handleTambah} />
+      <MahasiswaForm
+        onTambah={handleTambah}
+        onEdit={handleEdit}
+        mahasiswaEdit={mahasiswaEdit}
+        onBatalEdit={() => setMahasiswaEdit(null)}
+      />
       <SearchBar keyword={keyword} onSearch={setKeyword} />
-      <MahasiswaList mahasiswa={mahasiswaTersaring} />
+      <MahasiswaList
+        mahasiswa={mahasiswaTersaring}
+        onEdit={setMahasiswaEdit}
+        onHapus={handleHapus}
+      />
       <footer className="env-footer">Terhubung ke: {API_BASE_URL}</footer>
     </>
   );

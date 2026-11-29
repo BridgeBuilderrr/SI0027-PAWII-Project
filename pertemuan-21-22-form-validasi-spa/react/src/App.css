@@ -39,6 +39,10 @@
   border-radius: 8px;
   padding: 14px 16px;
   text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .card h3 {
@@ -101,6 +105,45 @@
 .mahasiswa-form button:disabled {
   background: #c9a3ad;
   cursor: not-allowed;
+}
+
+.card-actions,
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions button,
+.form-actions button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.edit-button {
+  background: #e8f0fe;
+  color: #174ea6;
+}
+
+.delete-button {
+  background: #fde8e8;
+  color: #b91c1c;
+}
+
+.mahasiswa-form h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.form-actions {
+  align-items: center;
+}
+
+.form-actions .batal-button {
+  background: #ececef;
+  color: #444;
 }
 
 .env-footer {

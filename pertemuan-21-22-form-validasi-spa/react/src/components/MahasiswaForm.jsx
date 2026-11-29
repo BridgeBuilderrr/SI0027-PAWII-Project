@@ -1,7 +1,7 @@
 // Mini Project - Pertemuan 21-22: Controlled form dengan validasi sisi klien
 // TODO 1: lengkapi fungsi validate() dan handleSubmit() di bawah ini.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function validate(form) {
   const errors = {};
@@ -10,10 +10,20 @@ function validate(form) {
   return errors;
 }
 
-function MahasiswaForm({ onTambah }) {
+function MahasiswaForm({ onTambah, onEdit, mahasiswaEdit, onBatalEdit }) {
   const [form, setForm] = useState({ nama: "", nim: "" });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
+
+  useEffect(() => {
+    if (mahasiswaEdit) {
+      setForm({ nama: mahasiswaEdit.nama, nim: mahasiswaEdit.nim });
+      setTouched({});
+      setErrors({});
+    } else {
+      setForm({ nama: "", nim: "" });
+    }
+  }, [mahasiswaEdit]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -33,7 +43,19 @@ function MahasiswaForm({ onTambah }) {
     setTouched({ nama: true, nim: true });
     if (Object.keys(validationErrors).length > 0) return;
 
-    onTambah({ id: Date.now(), ...form });
+    if (mahasiswaEdit) {
+      onEdit({ ...mahasiswaEdit, ...form });
+    } else {
+      onTambah({ id: Date.now(), ...form });
+    }
+
+    setForm({ nama: "", nim: "" });
+    setTouched({});
+    setErrors({});
+  }
+
+  function handleBatal() {
+    onBatalEdit();
     setForm({ nama: "", nim: "" });
     setTouched({});
     setErrors({});
@@ -41,6 +63,8 @@ function MahasiswaForm({ onTambah }) {
 
   return (
     <form className="mahasiswa-form" onSubmit={handleSubmit} noValidate>
+      {mahasiswaEdit && <h3>Edit Mahasiswa</h3>}
+
       <div className="field">
         <input
           name="nama"
@@ -63,9 +87,16 @@ function MahasiswaForm({ onTambah }) {
         {touched.nim && errors.nim && <span className="error">{errors.nim}</span>}
       </div>
 
-      <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
-        Tambah
-      </button>
+      <div className="form-actions">
+        <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
+          {mahasiswaEdit ? "Simpan Perubahan" : "Tambah"}
+        </button>
+        {mahasiswaEdit && (
+          <button type="button" className="batal-button" onClick={handleBatal}>
+            Batal
+          </button>
+        )}
+      </div>
     </form>
   );
 }
