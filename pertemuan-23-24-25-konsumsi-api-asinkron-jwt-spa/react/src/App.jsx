@@ -24,10 +24,11 @@ function DaftarMahasiswaPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   useEffect(() => {
-    // TODO: panggil api.get('/mahasiswa')
-    // TODO: .then((res) => setMahasiswa(res.data.data))
-    // TODO: .catch(() => setError('Gagal memuat data mahasiswa'))
-    // TODO: .finally(() => setLoading(false))
+    api
+      .get("/mahasiswa")
+      .then((res) => setMahasiswa(res.data.data))
+      .catch(() => setError("Gagal memuat data mahasiswa"))
+      .finally(() => setLoading(false));
   }, []);
 
   async function handleTambah(mahasiswaBaru) {
