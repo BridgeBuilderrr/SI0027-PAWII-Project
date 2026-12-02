@@ -32,10 +32,12 @@ function DaftarMahasiswaPage() {
   }, []);
 
   async function handleTambah(mahasiswaBaru) {
-    // TODO: bungkus dengan try/catch
-    // TODO: const res = await api.post('/mahasiswa', mahasiswaBaru)
-    // TODO: setMahasiswa((prev) => [...prev, res.data])
-    // TODO: pada catch, tampilkan alert('Gagal menambah data (pastikan Anda sudah login)')
+    try {
+      const res = await api.post("/mahasiswa", mahasiswaBaru);
+      setMahasiswa((prev) => [...prev, res.data]);
+    } catch (err) {
+      alert("Gagal menambah data (pastikan Anda sudah login)");
+    }
   }
 
   function handleLogout() {
