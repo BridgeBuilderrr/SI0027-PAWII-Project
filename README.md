@@ -17,6 +17,7 @@ SI0027-PAWII-Project/
 │   └── angular/
 └── ...
 ```
+mongodb+srv://arvinfulvianocahya2428240004_db_user:wotaku@cluster0.5jxvilc.mongodb.net
 
 Topik SPA (Pertemuan 17-28) disediakan dalam dua varian stack, masing-masing di subfolder `react/` dan `angular/`; Pertemuan 26-27 dan 28 juga menyertakan subfolder `backend/`.
 
