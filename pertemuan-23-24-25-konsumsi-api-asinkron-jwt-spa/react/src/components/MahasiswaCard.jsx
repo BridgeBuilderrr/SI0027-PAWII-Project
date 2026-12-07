@@ -1,10 +1,22 @@
-// Mini Project - Pertemuan 23-24-25: Komponen anak, menerima data lewat props (sudah lengkap dari Pertemuan 17-18)
+// Mini Project - Pertemuan 21-22: Komponen anak, menerima data lewat props (sudah lengkap dari Pertemuan 17-18)
 
-function MahasiswaCard({ nama, nim }) {
+function MahasiswaCard({ mahasiswa, onEdit, onHapus }) {
   return (
     <div className="card">
-      <h3>{nama}</h3>
-      <p>NIM: {nim}</p>
+      <div className="card-info">
+        <h3>{mahasiswa.nama}</h3>
+        <p>NIM: {mahasiswa.nim}</p>
+      </div>
+      {onEdit && onHapus && (
+        <div className="card-actions">
+          <button type="button" className="edit-button" onClick={() => onEdit(mahasiswa)}>
+            Edit
+          </button>
+          <button type="button" className="delete-button" onClick={() => onHapus(mahasiswa.id)}>
+            Hapus
+          </button>
+        </div>
+      )}
     </div>
   );
 }

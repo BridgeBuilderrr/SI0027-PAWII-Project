@@ -39,6 +39,10 @@
   border-radius: 8px;
   padding: 14px 16px;
   text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .card h3 {
@@ -103,51 +107,43 @@
   cursor: not-allowed;
 }
 
-.login-form {
+.card-actions,
+.form-actions {
   display: flex;
   gap: 8px;
-  margin-bottom: 20px;
-  padding: 16px;
-  border: 1px solid #e2e2e6;
-  border-radius: 8px;
-  align-items: center;
-  flex-wrap: wrap;
 }
 
-.login-form input {
-  box-sizing: border-box;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-  flex: 1;
-  min-width: 120px;
-}
-
-.login-form button {
-  padding: 8px 20px;
-  font-size: 14px;
+.card-actions button,
+.form-actions button {
+  padding: 7px 12px;
   border: none;
   border-radius: 6px;
-  background: #7a0c2e;
-  color: #fff;
-  cursor: pointer;
-}
-
-.login-form .error {
-  color: #c0392b;
-  font-size: 12px;
-  width: 100%;
-}
-
-.logout-button {
-  margin-bottom: 20px;
-  padding: 6px 16px;
   font-size: 13px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-  background: #fff;
   cursor: pointer;
+}
+
+.edit-button {
+  background: #e8f0fe;
+  color: #174ea6;
+}
+
+.delete-button {
+  background: #fde8e8;
+  color: #b91c1c;
+}
+
+.mahasiswa-form h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.form-actions {
+  align-items: center;
+}
+
+.form-actions .batal-button {
+  background: #ececef;
+  color: #444;
 }
 
 .env-footer {
@@ -157,4 +153,42 @@
   font-size: 12px;
   color: #999;
   text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.login-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+}
+
+.login-form button,
+.logout-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #7a0c2e;
+  color: #fff;
+  cursor: pointer;
+}
+
+.login-form .auth-toggle {
+  background: #ececef;
+  color: #444;
+}
+
+.logout-button {
+  margin: 0 0 20px;
+}
+
+.api-error {
+  color: #c0392b;
 }
