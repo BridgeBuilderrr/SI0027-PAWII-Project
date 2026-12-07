@@ -1,5 +1,7 @@
 // Mini Project - Pertemuan 13-14: Koneksi MongoDB, Routing, Auth & Error Handling
 // Jalankan dengan: npm install && npm start (setelah menyalin .env.example menjadi .env)
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8"]);
 
 require("express-async-errors");
 require("dotenv").config();
@@ -13,6 +15,7 @@ const PORT = process.env.PORT || 3000;
 const authRoutes = require("./routes/authRoutes");
 const mahasiswaRoutes = require("./routes/mahasiswaRoutes");
 const prodiRoutes = require("./routes/prodiRoutes");
+
 const errorHandler = require("./middlewares/errorHandler");
 
 app.use(cors());
