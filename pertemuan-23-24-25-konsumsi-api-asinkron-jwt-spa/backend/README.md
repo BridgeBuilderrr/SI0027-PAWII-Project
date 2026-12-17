@@ -60,3 +60,5 @@ Bandingkan hasilnya dengan solusi referensi di repositori terpisah [SI0027-PAWII
 ## Kaitan dengan Tugas Project Mandiri
 
 Folder ini adalah latihan pendamping di kelas menggunakan entitas contoh (`mahasiswa`, `prodi`, `user`), **bukan** jawaban dari Tugas Project Mandiri pada slide materi (menerapkan autentikasi JWT pada RESTful API **project akhir Anda sendiri**). Tugas tersebut dinilai secara terpisah.
+
+MONGODB_URI=mongodb+srv://arvinfulvianocahya2428240004_db_user:wotaku@cluster0.5jxvilc.mongodb.net/paw2db

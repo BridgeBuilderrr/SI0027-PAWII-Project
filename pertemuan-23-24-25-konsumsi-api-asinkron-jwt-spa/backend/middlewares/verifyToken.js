@@ -1,5 +1,7 @@
 // Mini Project - Pertemuan 13-14: Middleware Verifikasi Token
 // TODO 2: lengkapi middleware di bawah ini.
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8"]);
 
 const jwt = require("jsonwebtoken");
 
